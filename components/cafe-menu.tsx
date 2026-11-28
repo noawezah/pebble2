@@ -58,12 +58,18 @@ function MenuIsland({ id, title, variant, children }: {
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
+    <section id={id} className={styles.islandSection} aria-labelledby={`${id}-title`} tabIndex={-1}>
       <div className={styles.island} data-menu-island={id}>
-        <SpotlightRail className={styles.islandRail} variant={variant} compact />
-        <div className={styles.islandContent}>
-          <h2 id={`${id}-title`} className={styles.islandHeading}>{title}</h2>
-          {children}
+        <div className={styles.islandViewport} data-menu-island-body>
+          <div>
+            <div className={styles.islandHeader} data-menu-island-header>
+              <SpotlightRail className={styles.islandRail} variant={variant} compact />
+              <div className={styles.islandTitle}>
+                <h2 id={`${id}-title`} className={styles.islandHeading}>{title}</h2>
+              </div>
+            </div>
+            <div className={styles.islandContent}>{children}</div>
+          </div>
         </div>
       </div>
     </section>
@@ -108,61 +114,58 @@ export default function CafeMenu({ locale }: { locale: Locale }) {
   const grid = `pebble-pad seven-grid ${styles.grid}`;
 
   return (
-    <div className={`cafe ${styles.menuPage}`}>
+    <CafeMenuIslands className={`cafe ${styles.menuPage}`}>
       <a className="skip-link" href="#menu-main">{t.skip}</a>
-      <CafeHeader locale={locale} page="menu" />
-
-      <main className={styles.menuMain} aria-labelledby="cafe-menu-title">
-        <div className={grid}>
+      <div className={styles.menuTop} data-menu-top>
+        <CafeHeader locale={locale} page="menu" />
+        <div className={`${grid} ${styles.categoryBar}`} data-menu-categories>
           <nav className={styles.index} aria-label={t.contents}>
             {chapters.map(({ id }) => <a href={`#${id}`} key={id}>{t.index[id]}</a>)}
             <a href="#food">{t.index.food}</a>
           </nav>
         </div>
+      </div>
 
-        <CafeMenuIslands className={styles.viewport} label={t.contents}>
-          <div className={grid}>
-            <div id="menu-main" className={styles.deck} tabIndex={-1}>
-              {chapters.map(({ id, groups, variant }) => (
-                <MenuIsland key={id} id={id} title={t[id]} variant={variant}>
-                  {id === "drinks" && (
-                    <div className={styles.notes}>
-                      <p>{t.origin}</p>
-                      <p>{t.alternativeMilk}</p>
-                      <p><span className={styles.hearts} aria-hidden="true">♥</span> {t.legend}</p>
-                    </div>
-                  )}
-                  <div className={id === "cocktails" ? styles.pairedGroups : styles.groups}>
-                    {menuGroups.filter((group) => groups.some((groupId) => groupId === group.id)).map((group) => (
-                      <MenuGroup key={group.id} group={group} locale={locale} />
-                    ))}
+      <main className={styles.menuMain} aria-labelledby="cafe-menu-title">
+        <div className={grid}>
+          <div id="menu-main" className={styles.deck} tabIndex={-1}>
+            {chapters.map(({ id, groups, variant }) => (
+              <MenuIsland key={id} id={id} title={t[id]} variant={variant}>
+                {id === "drinks" && (
+                  <div className={styles.notes}>
+                    <p>{t.origin}</p>
+                    <p>{t.alternativeMilk}</p>
+                    <p><span className={styles.hearts} aria-hidden="true">♥</span> {t.legend}</p>
                   </div>
-                </MenuIsland>
-              ))}
+                )}
+                <div className={id === "cocktails" ? styles.pairedGroups : styles.groups}>
+                  {menuGroups.filter((group) => groups.some((groupId) => groupId === group.id)).map((group) => (
+                    <MenuGroup key={group.id} group={group} locale={locale} />
+                  ))}
+                </div>
+              </MenuIsland>
+            ))}
 
-              <div className={styles.ending}>
-                <MenuIsland id="food" title={t.food} variant={2}>
-                  <p className={styles.foodAvailability}>{t.foodNote}</p>
-                  <CafeMenuFood
-                    locale={locale}
-                    groups={[
-                      { title: t.sandwiches, products: sandwichProducts },
-                      { title: t.sweets, products: archiveProducts },
-                    ]}
-                    rail={<SpotlightRail className={styles.islandRail} variant={3} compact />}
-                  />
-                </MenuIsland>
+            <MenuIsland id="food" title={t.food} variant={2}>
+              <p className={styles.foodAvailability}>{t.foodNote}</p>
+              <CafeMenuFood
+                locale={locale}
+                groups={[
+                  { title: t.sandwiches, products: sandwichProducts },
+                  { title: t.sweets, products: archiveProducts },
+                ]}
+                rail={<SpotlightRail className={styles.islandRail} variant={3} compact />}
+              />
+            </MenuIsland>
 
-                <footer className={styles.footer}>
-                  <Link href={home} className="pebble-text-link">
-                    <i className="ri-arrow-left-line" aria-hidden="true" />{t.cafe}
-                  </Link>
-                </footer>
-              </div>
-            </div>
+            <footer className={styles.footer}>
+              <Link href={home} className="pebble-text-link">
+                <i className="ri-arrow-left-line" aria-hidden="true" />{t.cafe}
+              </Link>
+            </footer>
           </div>
-        </CafeMenuIslands>
+        </div>
       </main>
-    </div>
+    </CafeMenuIslands>
   );
 }

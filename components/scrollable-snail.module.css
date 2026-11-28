@@ -1,0 +1,54 @@
+.gutter {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 460px) and (orientation: landscape) {
+  .gutter {
+    position: fixed;
+    z-index: 1;
+    inset-block-start: 54%;
+    inset-inline: var(--menu-edge, 84%) 0;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: min(calc(100% - 24px), 250px);
+    aspect-ratio: 0.88;
+  }
+
+  .stage canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .fallback {
+    inline-size: 58%;
+    block-size: auto;
+    opacity: 0.72;
+  }
+
+  .stage[data-preview-ready] .fallback {
+    visibility: hidden;
+  }
+
+  .caption {
+    padding-inline: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    visibility: hidden;
+  }
+
+  .stage[data-preview-ready] + .caption {
+    visibility: visible;
+  }
+}
