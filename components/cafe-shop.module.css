@@ -27,7 +27,9 @@
 }
 
 .card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1px solid var(--rule);
   border-radius: 9px;
   padding: clamp(6px, 1.1vw, 14px);
@@ -35,14 +37,19 @@
 }
 
 .placeholder {
+  position: relative;
   display: grid;
+  flex: none;
   place-items: center;
   aspect-ratio: 1;
   padding: clamp(8px, 2vw, 24px);
   border-radius: 5px;
   background: var(--product-tone);
+  overflow: hidden;
   text-align: center;
 }
+
+.productImage { object-fit: contain; }
 
 .placeholder[data-tone="stone"] { --product-tone: #d3cdc2; }
 .placeholder[data-tone="cream"] { --product-tone: #e7dbc6; }
@@ -60,6 +67,7 @@
 
 .action {
   display: flex;
+  flex: 1;
   min-height: 36px;
   align-items: center;
   justify-content: space-between;
@@ -68,6 +76,8 @@
   font-size: clamp(12px, 1.25vw, 16px);
   font-weight: 600;
 }
+
+.action > span { text-wrap: balance; }
 
 .action i,
 .contactLinks i {
