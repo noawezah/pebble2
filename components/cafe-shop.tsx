@@ -3,22 +3,32 @@ import type { Locale } from "@/lib/content";
 import { SpotlightRail } from "@/components/spotlight-vine-rail";
 import cappuccinoCups from "@/public/images/products/mugs/cappuccino-flat-white-black-red-split.webp";
 import espressoCups from "@/public/images/products/mugs/espresso-black-red-split.webp";
+import teaAssortment from "@/public/images/products/tea/tea-assortment.webp";
 import styles from "./cafe-shop.module.css";
 
 const shopEmail = "email@email.ro";
 const shopPhone = "0712345678";
 
 const products = [
-  { id: "cup-01", tone: "stone", ro: "Ceașcă de espresso", en: "Espresso cup", image: espressoCups },
+  { id: "cup-01", kind: "cup", tone: "stone", ro: "Ceașcă de espresso", en: "Espresso cup", image: espressoCups },
   {
     id: "cup-02",
+    kind: "cup",
     tone: "cream",
     ro: "Ceașcă de cappuccino / flat white",
     en: "Cappuccino / flat white cup",
     image: cappuccinoCups,
   },
-  { id: "tea-01", tone: "moss", ro: "Ceai vrac 01", en: "Loose-leaf tea 01" },
-  { id: "tea-02", tone: "clay", ro: "Ceai vrac 02", en: "Loose-leaf tea 02" },
+  {
+    id: "tea-01",
+    kind: "tea",
+    tone: "moss",
+    ro: "Ceai de specialitate",
+    en: "Specialty tea",
+    image: teaAssortment,
+    details: { ro: "5 sortimente", en: "5 varieties", price: "32–37 lei" },
+  },
+  { id: "tea-02", kind: "tea", tone: "clay", ro: "Ceai vrac 02", en: "Loose-leaf tea 02" },
 ] as const;
 
 const copy = {
@@ -91,14 +101,18 @@ export default function CafeShop({ locale }: { locale: Locale }) {
           {products.map((product) => {
             const name = product[locale];
             const photo = "image" in product ? product.image : undefined;
-            const inquiry = `${t.askAbout} ${name}${photo ? ` (${t.cupColors})` : ""}`;
-            const href = photo
+            const details = "details" in product
+              ? `${product.details[locale]} · ${product.details.price}`
+              : undefined;
+            const isCup = product.kind === "cup";
+            const inquiry = `${t.askAbout} ${name}${isCup ? ` (${t.cupColors})` : ""}`;
+            const href = isCup
               ? emailLink(`PEBBLE - ${name}`, t.cupDraft(name, t.cupColors))
               : emailLink(`${t.label} — ${name}`);
 
             return (
               <li key={product.id} className="pebble-reveal">
-                <a className={styles.card} href={href} aria-label={inquiry}>
+                <a className={styles.card} href={href} aria-label={details ? `${inquiry}, ${details}` : inquiry}>
                   <div className={styles.placeholder} data-tone={product.tone}>
                     {photo ? (
                       <Image
@@ -111,7 +125,10 @@ export default function CafeShop({ locale }: { locale: Locale }) {
                     ) : <h3>{name}</h3>}
                   </div>
                   <span className={styles.action}>
-                    <span>{photo ? name : t.ask}</span>
+                    <span>
+                      {photo ? name : t.ask}
+                      {details && <span className={styles.details}>{details}</span>}
+                    </span>
                     <i className="ri-arrow-right-up-line" aria-hidden="true" />
                   </span>
                 </a>

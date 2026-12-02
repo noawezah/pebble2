@@ -79,6 +79,14 @@
 
 .action > span { text-wrap: balance; }
 
+.details {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 400;
+}
+
 .action i,
 .contactLinks i {
   font-size: 16px;
