@@ -24,8 +24,14 @@ export default function CafeAnchorAlignment() {
       // A resize may trigger a scroll event before its new layout has settled.
       if (viewportSize() !== size) return;
       const target = currentTarget();
-      const gap = target && target.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
-      alignedHash = gap !== null && Math.abs(gap) <= 1 ? location.hash : "";
+      if (!target) {
+        alignedHash = "";
+        return;
+      }
+
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const gap = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom - margin;
+      alignedHash = Math.abs(gap) <= 1 ? location.hash : "";
     };
 
     const scheduleSample = () => {

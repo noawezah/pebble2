@@ -63,7 +63,7 @@ function MenuIsland({ id, title, variant, children }: {
         <div className={styles.islandViewport} data-menu-island-body>
           <div>
             <div className={styles.islandHeader} data-menu-island-header>
-              <SpotlightRail className={styles.islandRail} variant={variant} compact />
+              <SpotlightRail className={styles.islandRail} variant={variant} layout="island" />
               <div className={styles.islandTitle}>
                 <h2 id={`${id}-title`} className={styles.islandHeading}>{title}</h2>
               </div>
@@ -154,7 +154,7 @@ export default function CafeMenu({ locale }: { locale: Locale }) {
                   { title: t.sandwiches, products: sandwichProducts },
                   { title: t.sweets, products: archiveProducts },
                 ]}
-                rail={<SpotlightRail className={styles.islandRail} variant={3} compact />}
+                rail={<SpotlightRail className={styles.islandRail} variant={3} layout="island" />}
               />
             </MenuIsland>
 

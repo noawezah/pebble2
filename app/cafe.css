@@ -64,6 +64,10 @@ html:has(.cafe-header) {
   width: 100%;
   height: auto;
 }
+.cafe .pebble-section > .spotlight-vine-rail svg {
+  /* Use viewport height and font-relative units so page zoom can resize the artwork. */
+  height: clamp(7vw, calc(5.5rem + 6svh), 10vw);
+}
 .spotlight-vine-rail__desktop {
   display: block;
 }
@@ -489,6 +493,9 @@ html:has(.cafe-header) {
   column-gap: clamp(40px, 7vw, 110px);
   row-gap: 12px;
 }
+.pebble-story:has(+ #coffee) {
+  padding-bottom: clamp(20px, 2.75vw, 40px);
+}
 .pebble-story-visual {
   position: relative;
 }
@@ -569,6 +576,11 @@ html:has(.cafe-header) {
 .pebble-coffee {
   background: var(--charcoal);
   color: var(--paper);
+}
+.pebble-coffee#coffee {
+  /* Extend the dark section behind the fixed header while keeping the rail visible. */
+  padding-top: calc(var(--cafe-header-height) + 2px);
+  scroll-margin-top: calc(-1px - var(--cafe-header-height));
 }
 .pebble-coffee-main {
   display: grid;
@@ -828,6 +840,9 @@ html:has(.cafe-header) {
   }
   .cafe .spotlight-vine-rail {
     margin-bottom: 10px;
+  }
+  .cafe .pebble-section > .spotlight-vine-rail svg {
+    height: clamp(17vw, 5.75rem, 26.667vw);
   }
   html:has(.cafe-header) {
     --cafe-header-height: 64px;
